@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockPilot</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>StockPilot</h1>
+      <p>Controle inteligente de estoque></p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Dashboard</h2>
+
+        <div>
+          <h3>Total de produtos</h3>
+          <p id="totalProdutos"0>0</p>
+        </div>
+
+        <div>
+          <h3>Unidades em estoque</h3>
+          <p id="totalUnidades">0</p>
+        </div>
+
+        <div>
+          <h3>Valor total do estoque</h3>
+          <p id="valorTotal">R$ 0,00</p>
+        </div>
+
+        <div>
+          <h3>Itens em alerta</h3>
+          <p id="itensAlerta">0</p>
+        </div>
+
+        <h2>Produtos em alerta</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th>Quantidade</th>
+      <th>Estoque mínimo</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody id="tabelaAlertas"></tbody>
+</table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
