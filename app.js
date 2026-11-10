@@ -1,30 +1,70 @@
 const produtos = [
   {
     nome: "Pastilha de freio",
-    quantidade: 4,
+    quantidade: 7,
     estoqueMinimo: 6,
     valorUnitario: 89.9,
   },
 
   {
     nome: "Filtro de óleo",
-    quantidade: 10,
+    quantidade: 7,
     estoqueMinimo: 5,
     valorUnitario: 28,
   },
 
   {
     nome: "Lâmpada LED",
-    quantidade: 20,
+    quantidade: 0,
     estoqueMinimo: 8,
     valorUnitario: 15,
   },
 ];
-console.log("JavaScript funcionando");
+
+/* FUNÇÃO PARA CALCULAR O STATUS DO PRODUTO */
+
+function calcularStatus(produto) {
+  if (produto.quantidade === 0) {
+    return "SEM ESTOQUE";
+  }
+
+  if (produto.quantidade <= produto.estoqueMinimo) {
+    return "REPOR";
+  }
+
+  if (produto.quantidade <= produto.estoqueMinimo * 1.5) {
+    return "ATENÇÃO";
+  }
+
+  return "OK";
+}
+
+/* FUNÇÃO PARA DEFINIR A CLASSE CSS DO STATUS */
+
+function classeStatus(status) {
+  if (status === "ATENÇÃO") {
+    return "atencao";
+  }
+
+  if (status === "REPOR") {
+    return "repor";
+  }
+
+  if (status === "SEM ESTOQUE") {
+    return "sem-estoque";
+  }
+
+  return "ok";
+}
+
+/* TOTAL DE PRODUTOS */
 
 const totalProdutos = produtos.length;
 
 document.getElementById("totalProdutos").textContent = totalProdutos;
+
+/* TOTAL DE UNIDADES */
+
 let totalUnidades = 0;
 
 produtos.forEach(function (produto) {
@@ -32,10 +72,14 @@ produtos.forEach(function (produto) {
 });
 
 document.getElementById("totalUnidades").textContent = totalUnidades;
+
+/* VALOR TOTAL DO ESTOQUE */
+
 let valorTotal = 0;
 
 produtos.forEach(function (produto) {
-  valorTotal = valorTotal + produto.quantidade * produto.valorUnitario;
+  valorTotal =
+    valorTotal + produto.quantidade * produto.valorUnitario;
 });
 
 document.getElementById("valorTotal").textContent =
@@ -44,27 +88,41 @@ document.getElementById("valorTotal").textContent =
     currency: "BRL",
   });
 
- let itensAlerta = 0;
+/* TOTAL DE ITENS EM ALERTA */
+
+let itensAlerta = 0;
 
 produtos.forEach(function (produto) {
-  if (produto.quantidade <= produto.estoqueMinimo) {
+  if (calcularStatus(produto) !== "OK") {
     itensAlerta = itensAlerta + 1;
   }
 });
 
 document.getElementById("itensAlerta").textContent = itensAlerta;
 
-const tabelaAlertas = document.getElementById("tabelaAlertas");
+/* TABELA DE PRODUTOS EM ALERTA */
+
+const tabelaAlertas =
+  document.getElementById("tabelaAlertas");
 
 produtos.forEach(function (produto) {
-  if (produto.quantidade <= produto.estoqueMinimo) {
+  const status = calcularStatus(produto);
+
+  if (status !== "OK") {
     const linha = document.createElement("tr");
 
     linha.innerHTML = `
       <td>${produto.nome}</td>
+
       <td>${produto.quantidade}</td>
+
       <td>${produto.estoqueMinimo}</td>
-      <td>REPOR</td>
+
+      <td>
+        <span class="status ${classeStatus(status)}">
+          ${status}
+        </span>
+      </td>
     `;
 
     tabelaAlertas.appendChild(linha);
