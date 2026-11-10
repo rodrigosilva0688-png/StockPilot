@@ -21,7 +21,7 @@ const produtos = [
   },
 ];
 
-/* FUNÇÃO PARA CALCULAR O STATUS DO PRODUTO */
+/* CALCULAR STATUS */
 
 function calcularStatus(produto) {
   if (produto.quantidade === 0) {
@@ -39,7 +39,7 @@ function calcularStatus(produto) {
   return "OK";
 }
 
-/* FUNÇÃO PARA DEFINIR A CLASSE CSS DO STATUS */
+/* CLASSE CSS DO STATUS */
 
 function classeStatus(status) {
   if (status === "ATENÇÃO") {
@@ -61,17 +61,20 @@ function classeStatus(status) {
 
 const totalProdutos = produtos.length;
 
-document.getElementById("totalProdutos").textContent = totalProdutos;
+document.getElementById("totalProdutos").textContent =
+  totalProdutos;
 
 /* TOTAL DE UNIDADES */
 
 let totalUnidades = 0;
 
 produtos.forEach(function (produto) {
-  totalUnidades = totalUnidades + produto.quantidade;
+  totalUnidades =
+    totalUnidades + produto.quantidade;
 });
 
-document.getElementById("totalUnidades").textContent = totalUnidades;
+document.getElementById("totalUnidades").textContent =
+  totalUnidades;
 
 /* VALOR TOTAL DO ESTOQUE */
 
@@ -79,7 +82,8 @@ let valorTotal = 0;
 
 produtos.forEach(function (produto) {
   valorTotal =
-    valorTotal + produto.quantidade * produto.valorUnitario;
+    valorTotal +
+    produto.quantidade * produto.valorUnitario;
 });
 
 document.getElementById("valorTotal").textContent =
@@ -88,7 +92,7 @@ document.getElementById("valorTotal").textContent =
     currency: "BRL",
   });
 
-/* TOTAL DE ITENS EM ALERTA */
+/* ITENS EM ALERTA */
 
 let itensAlerta = 0;
 
@@ -98,9 +102,10 @@ produtos.forEach(function (produto) {
   }
 });
 
-document.getElementById("itensAlerta").textContent = itensAlerta;
+document.getElementById("itensAlerta").textContent =
+  itensAlerta;
 
-/* TABELA DE PRODUTOS EM ALERTA */
+/* TABELA DE ALERTAS */
 
 const tabelaAlertas =
   document.getElementById("tabelaAlertas");
@@ -113,11 +118,8 @@ produtos.forEach(function (produto) {
 
     linha.innerHTML = `
       <td>${produto.nome}</td>
-
       <td>${produto.quantidade}</td>
-
       <td>${produto.estoqueMinimo}</td>
-
       <td>
         <span class="status ${classeStatus(status)}">
           ${status}
@@ -127,4 +129,46 @@ produtos.forEach(function (produto) {
 
     tabelaAlertas.appendChild(linha);
   }
+});
+
+/* TABELA DE TODOS OS PRODUTOS */
+
+const tabelaProdutos =
+  document.getElementById("tabelaProdutos");
+
+produtos.forEach(function (produto) {
+  const status = calcularStatus(produto);
+
+  const valorEmEstoque =
+    produto.quantidade * produto.valorUnitario;
+
+  const linha = document.createElement("tr");
+
+  linha.innerHTML = `
+    <td>${produto.nome}</td>
+    <td>${produto.quantidade}</td>
+    <td>${produto.estoqueMinimo}</td>
+
+    <td>
+      ${produto.valorUnitario.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })}
+    </td>
+
+    <td>
+      ${valorEmEstoque.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })}
+    </td>
+
+    <td>
+      <span class="status ${classeStatus(status)}">
+        ${status}
+      </span>
+    </td>
+  `;
+
+  tabelaProdutos.appendChild(linha);
 });
