@@ -21,8 +21,6 @@ const produtos = [
   },
 ];
 
-/* CALCULAR STATUS */
-
 function calcularStatus(produto) {
   if (produto.quantidade === 0) {
     return "SEM ESTOQUE";
@@ -38,8 +36,6 @@ function calcularStatus(produto) {
 
   return "OK";
 }
-
-/* CLASSE CSS DO STATUS */
 
 function classeStatus(status) {
   if (status === "ATENÇÃO") {
@@ -57,14 +53,10 @@ function classeStatus(status) {
   return "ok";
 }
 
-/* TOTAL DE PRODUTOS */
-
 const totalProdutos = produtos.length;
 
 document.getElementById("totalProdutos").textContent =
   totalProdutos;
-
-/* TOTAL DE UNIDADES */
 
 let totalUnidades = 0;
 
@@ -75,8 +67,6 @@ produtos.forEach(function (produto) {
 
 document.getElementById("totalUnidades").textContent =
   totalUnidades;
-
-/* VALOR TOTAL DO ESTOQUE */
 
 let valorTotal = 0;
 
@@ -92,8 +82,6 @@ document.getElementById("valorTotal").textContent =
     currency: "BRL",
   });
 
-/* ITENS EM ALERTA */
-
 let itensAlerta = 0;
 
 produtos.forEach(function (produto) {
@@ -105,7 +93,6 @@ produtos.forEach(function (produto) {
 document.getElementById("itensAlerta").textContent =
   itensAlerta;
 
-/* TABELA DE ALERTAS */
 
 const tabelaAlertas =
   document.getElementById("tabelaAlertas");
@@ -131,7 +118,6 @@ produtos.forEach(function (produto) {
   }
 });
 
-/* TABELA DE TODOS OS PRODUTOS */
 
 const tabelaProdutos =
   document.getElementById("tabelaProdutos");
@@ -171,4 +157,31 @@ produtos.forEach(function (produto) {
   `;
 
   tabelaProdutos.appendChild(linha);
+  const formProduto = document.getElementById("formProduto");
+
+formProduto.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nome = document.getElementById("nomeProduto").value;
+  const quantidade = Number(
+    document.getElementById("quantidadeProduto").value
+  );
+  const estoqueMinimo = Number(
+    document.getElementById("estoqueMinimoProduto").value
+  );
+  const valorUnitario = Number(
+    document.getElementById("valorProduto").value
+  );
+
+  const novoProduto = {
+    nome: nome,
+    quantidade: quantidade,
+    estoqueMinimo: estoqueMinimo,
+    valorUnitario: valorUnitario,
+  };
+
+  produtos.push(novoProduto);
+
+  console.log(produtos);
+});
 });
