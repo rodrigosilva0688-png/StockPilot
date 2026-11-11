@@ -12,8 +12,42 @@ body {
 header {
   background-color: #0f2a5f;
   color: white;
-  padding: 24px;
+
+  padding: 18px 28px;
+
   border-bottom: 4px solid #d62828;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo-stockpilot {
+  width: 120px;
+  height: 120px;
+
+  object-fit: contain;
+
+  background-color: white;
+
+  border-radius: 12px;
+
+  padding: 5px;
+}
+
+.texto-topo h1 {
+  margin: 0;
+
+  font-size: 32px;
+}
+
+.texto-topo p {
+  margin-top: 6px;
+  margin-bottom: 0;
+
+  color: #dbeafe;
 }
 
 header h1 {
