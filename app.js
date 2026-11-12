@@ -122,42 +122,48 @@ produtos.forEach(function (produto) {
 const tabelaProdutos =
   document.getElementById("tabelaProdutos");
 
-produtos.forEach(function (produto) {
-  const status = calcularStatus(produto);
+function mostrarProdutos() {
+  tabelaProdutos.innerHTML = "";
 
-  const valorEmEstoque =
-    produto.quantidade * produto.valorUnitario;
+  produtos.forEach(function (produto) {
+    const status = calcularStatus(produto);
 
-  const linha = document.createElement("tr");
+    const valorEmEstoque =
+      produto.quantidade * produto.valorUnitario;
 
-  linha.innerHTML = `
-    <td>${produto.nome}</td>
-    <td>${produto.quantidade}</td>
-    <td>${produto.estoqueMinimo}</td>
+    const linha = document.createElement("tr");
 
-    <td>
-      ${produto.valorUnitario.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-      })}
-    </td>
+    linha.innerHTML = `
+      <td>${produto.nome}</td>
+      <td>${produto.quantidade}</td>
+      <td>${produto.estoqueMinimo}</td>
 
-    <td>
-      ${valorEmEstoque.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-      })}
-    </td>
+      <td>
+        ${produto.valorUnitario.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        })}
+      </td>
 
-    <td>
-      <span class="status ${classeStatus(status)}">
-        ${status}
-      </span>
-    </td>
-  `;
+      <td>
+        ${valorEmEstoque.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        })}
+      </td>
 
-  tabelaProdutos.appendChild(linha);
-  const formProduto = document.getElementById("formProduto");
+      <td>
+        <span class="status ${classeStatus(status)}">
+          ${status}
+        </span>
+      </td>
+    `;
+
+    tabelaProdutos.appendChild(linha);
+  });
+}
+
+mostrarProdutos();  const formProduto = document.getElementById("formProduto");
 
 formProduto.addEventListener("submit", function (event) {
   event.preventDefault();
