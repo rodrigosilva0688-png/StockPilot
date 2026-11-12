@@ -2,7 +2,11 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
 
     <title>StockPilot</title>
 
@@ -10,114 +14,159 @@
   </head>
 
   <body>
-<header class="topo">
-  <img
-    src="logo-stockpilot.png"
-    alt="Logo StockPilot"
-    class="logo-stockpilot"
-  />
 
-  <div class="texto-topo">
-    <h1>StockPilot</h1>
-    <p>Controle inteligente de estoque</p>
-  </div>
-</header>
+    <header class="topo">
+      <img
+        src="assets/logo-stockpilot.png"
+        alt="Logo StockPilot"
+        class="logo-stockpilot"
+      />
+
+      <div class="texto-topo">
+        <h1>StockPilot</h1>
+
+        <p>
+          Controle inteligente de estoque
+        </p>
+      </div>
+    </header>
+
     <main>
+
       <section>
+
         <h2>Dashboard</h2>
 
-        <div>
+        <div class="card">
           <h3>Total de produtos</h3>
-          <p id="totalProdutos">0</p>
+
+          <p id="totalProdutos">
+            0
+          </p>
         </div>
 
-        <div>
+        <div class="card">
           <h3>Unidades em estoque</h3>
-          <p id="totalUnidades">0</p>
+
+          <p id="totalUnidades">
+            0
+          </p>
         </div>
 
-        <div>
+        <div class="card">
           <h3>Valor total do estoque</h3>
-          <p id="valorTotal">R$ 0,00</p>
+
+          <p id="valorTotal">
+            R$ 0,00
+          </p>
         </div>
 
-        <div>
+        <div class="card">
           <h3>Itens em alerta</h3>
-          <p id="itensAlerta">0</p>
+
+          <p id="itensAlerta">
+            0
+          </p>
         </div>
 
-        <h2>Produtos em alerta</h2>
+        <h2>
+          Produtos em alerta
+        </h2>
 
         <table>
           <thead>
             <tr>
               <th>Produto</th>
+
               <th>Quantidade</th>
+
               <th>Estoque mínimo</th>
+
               <th>Status</th>
             </tr>
           </thead>
 
-          <tbody id="tabelaAlertas"></tbody>
+          <tbody id="tabelaAlertas">
+          </tbody>
         </table>
-        <h2>Cadastrar produto</h2>
 
-<form id="formProduto">
-  <input
-    type="text"
-    id="nomeProduto"
-    placeholder="Nome do produto"
-    required
-  />
 
-  <input
-    type="number"
-    id="quantidadeProduto"
-    placeholder="Quantidade"
-    min="0"
-    required
-  />
+        <h2>
+          Cadastrar produto
+        </h2>
 
-  <input
-    type="number"
-    id="estoqueMinimoProduto"
-    placeholder="Estoque mínimo"
-    min="0"
-    required
-  />
+        <form id="formProduto">
 
-  <input
-    type="number"
-    id="valorProduto"
-    placeholder="Valor unitário"
-    min="0"
-    step="0.01"
-    required
-  />
+          <input
+            type="text"
+            id="nomeProduto"
+            placeholder="Nome do produto"
+            required
+          />
 
-  <button type="submit">
-    Cadastrar produto
-  </button>
-</form>
-        <h2>Todos os produtos</h2>
+          <input
+            type="number"
+            id="quantidadeProduto"
+            placeholder="Quantidade"
+            min="0"
+            required
+          />
 
-<table>
-  <thead>
-    <tr>
-      <th>Produto</th>
-      <th>Quantidade</th>
-      <th>Estoque mínimo</th>
-      <th>Valor unitário</th>
-      <th>Valor em estoque</th>
-      <th>Status</th>
-    </tr>
-  </thead>
+          <input
+            type="number"
+            id="estoqueMinimoProduto"
+            placeholder="Estoque mínimo"
+            min="0"
+            required
+          />
 
-  <tbody id="tabelaProdutos"></tbody>
-</table>
+          <input
+            type="number"
+            id="valorProduto"
+            placeholder="Valor unitário"
+            min="0"
+            step="0.01"
+            required
+          />
+
+          <button type="submit">
+            Cadastrar produto
+          </button>
+
+        </form>
+
+
+        <h2>
+          Todos os produtos
+        </h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+
+              <th>Quantidade</th>
+
+              <th>Estoque mínimo</th>
+
+              <th>Valor unitário</th>
+
+              <th>Valor em estoque</th>
+
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="tabelaProdutos">
+          </tbody>
+
+        </table>
+
       </section>
+
     </main>
 
     <script src="app.js"></script>
+
   </body>
 </html>
