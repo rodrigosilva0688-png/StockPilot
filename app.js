@@ -1,26 +1,4 @@
-const produtos = [
-  {
-    nome: "Pastilha de freio",
-    quantidade: 7,
-    estoqueMinimo: 6,
-    valorUnitario: 89.9,
-  },
-
-  {
-    nome: "Filtro de óleo",
-    quantidade: 7,
-    estoqueMinimo: 5,
-    valorUnitario: 28,
-  },
-
-  {
-    nome: "Lâmpada LED",
-    quantidade: 0,
-    estoqueMinimo: 8,
-    valorUnitario: 15,
-  },
-];
-
+const produtos = [];
 function calcularStatus(produto) {
   if (produto.quantidade === 0) {
     return "SEM ESTOQUE";
@@ -53,46 +31,52 @@ function classeStatus(status) {
   return "ok";
 }
 
-const totalProdutos = produtos.length;
+function atualizarDashboard() {
+  const totalProdutos = produtos.length;
 
-document.getElementById("totalProdutos").textContent =
-  totalProdutos;
+  document.getElementById("totalProdutos").textContent =
+    totalProdutos;
 
-let totalUnidades = 0;
 
-produtos.forEach(function (produto) {
-  totalUnidades =
-    totalUnidades + produto.quantidade;
-});
+  let totalUnidades = 0;
 
-document.getElementById("totalUnidades").textContent =
-  totalUnidades;
-
-let valorTotal = 0;
-
-produtos.forEach(function (produto) {
-  valorTotal =
-    valorTotal +
-    produto.quantidade * produto.valorUnitario;
-});
-
-document.getElementById("valorTotal").textContent =
-  valorTotal.toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
+  produtos.forEach(function (produto) {
+    totalUnidades =
+      totalUnidades + produto.quantidade;
   });
 
-let itensAlerta = 0;
+  document.getElementById("totalUnidades").textContent =
+    totalUnidades;
 
-produtos.forEach(function (produto) {
-  if (calcularStatus(produto) !== "OK") {
-    itensAlerta = itensAlerta + 1;
-  }
-});
 
-document.getElementById("itensAlerta").textContent =
-  itensAlerta;
+  let valorTotal = 0;
 
+  produtos.forEach(function (produto) {
+    valorTotal =
+      valorTotal +
+      produto.quantidade * produto.valorUnitario;
+  });
+
+  document.getElementById("valorTotal").textContent =
+    valorTotal.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
+
+  let itensAlerta = 0;
+
+  produtos.forEach(function (produto) {
+    if (calcularStatus(produto) !== "OK") {
+      itensAlerta = itensAlerta + 1;
+    }
+  });
+
+  document.getElementById("itensAlerta").textContent =
+    itensAlerta;
+}
+
+atualizarDashboard();
 
 const tabelaAlertas =
   document.getElementById("tabelaAlertas");
@@ -197,5 +181,6 @@ formProduto.addEventListener("submit", function (event) {
 
   mostrarProdutos();
 
-  console.log(produtos);
+  atualizarDashboard();
+  
 });
