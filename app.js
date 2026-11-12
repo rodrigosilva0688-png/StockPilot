@@ -163,18 +163,25 @@ function mostrarProdutos() {
   });
 }
 
-mostrarProdutos();  const formProduto = document.getElementById("formProduto");
+mostrarProdutos();
+
+const formProduto =
+  document.getElementById("formProduto");
 
 formProduto.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const nome = document.getElementById("nomeProduto").value;
+  const nome =
+    document.getElementById("nomeProduto").value;
+
   const quantidade = Number(
     document.getElementById("quantidadeProduto").value
   );
+
   const estoqueMinimo = Number(
     document.getElementById("estoqueMinimoProduto").value
   );
+
   const valorUnitario = Number(
     document.getElementById("valorProduto").value
   );
@@ -188,6 +195,7 @@ formProduto.addEventListener("submit", function (event) {
 
   produtos.push(novoProduto);
 
+  mostrarProdutos();
+
   console.log(produtos);
-});
 });
