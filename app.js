@@ -109,7 +109,7 @@ const tabelaProdutos =
 function mostrarProdutos() {
   tabelaProdutos.innerHTML = "";
 
-  produtos.forEach(function (produto) {
+  produtos.forEach(function (produto, index) {
     const status = calcularStatus(produto);
 
     const valorEmEstoque =
@@ -136,13 +136,18 @@ function mostrarProdutos() {
         })}
       </td>
 
-      <td>
-        <span class="status ${classeStatus(status)}">
-          ${status}
-        </span>
-      </td>
-    `;
+<td>
+  <span class="status ${classeStatus(status)}">
+    ${status}
+  </span>
+</td>
 
+<td>
+  <button class="botao-repor">
+    Repor estoque
+  </button>
+</td>
+`;
     tabelaProdutos.appendChild(linha);
   });
 }
