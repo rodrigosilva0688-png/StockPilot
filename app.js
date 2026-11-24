@@ -1,4 +1,6 @@
+
 const produtos = [];
+
 function calcularStatus(produto) {
   if (produto.quantidade === 0) {
     return "SEM ESTOQUE";
@@ -37,7 +39,6 @@ function atualizarDashboard() {
   document.getElementById("totalProdutos").textContent =
     totalProdutos;
 
-
   let totalUnidades = 0;
 
   produtos.forEach(function (produto) {
@@ -47,7 +48,6 @@ function atualizarDashboard() {
 
   document.getElementById("totalUnidades").textContent =
     totalUnidades;
-
 
   let valorTotal = 0;
 
@@ -63,7 +63,6 @@ function atualizarDashboard() {
       currency: "BRL",
     });
 
-
   let itensAlerta = 0;
 
   produtos.forEach(function (produto) {
@@ -76,32 +75,69 @@ function atualizarDashboard() {
     itensAlerta;
 }
 
-atualizarDashboard();
-
 const tabelaAlertas =
   document.getElementById("tabelaAlertas");
 
-produtos.forEach(function (produto) {
-  const status = calcularStatus(produto);
+function mostrarAlertas() {
+  tabelaAlertas.innerHTML = "";
 
-  if (status !== "OK") {
-    const linha = document.createElement("tr");
+  produtos.forEach(function (produto) {
+    const status = calcularStatus(produto);
 
-    linha.innerHTML = `
-      <td>${produto.nome}</td>
-      <td>${produto.quantidade}</td>
-      <td>${produto.estoqueMinimo}</td>
-      <td>
-        <span class="status ${classeStatus(status)}">
-          ${status}
-        </span>
-      </td>
-    `;
+    if (status !== "OK") {
+      const linha = document.createElement("tr");
 
-    tabelaAlertas.appendChild(linha);
+      linha.innerHTML = `
+        <td></td>
+        <td>${produto.quantidade}</td>
+        <td>${produto.estoqueMinimo}</td>
+
+        <td>
+          <span class="status ${classeStatus(status)}">
+            ${status}
+          </span>
+        </td>
+      `;
+
+      linha.cells[0].textContent = produto.nome;
+
+      tabelaAlertas.appendChild(linha);
+    }
+  });
+}
+
+function reporEstoque(index) {
+  const produto = produtos[index];
+
+  if (!produto) {
+    return;
   }
-});
 
+  const resposta = prompt(
+    "Produto: " + produto.nome +
+    "\nEstoque atual: " + produto.quantidade +
+    "\n\nDigite a quantidade recebida:"
+  );
+
+  if (resposta === null) {
+    return;
+  }
+
+  const quantidadeRecebida = Number(resposta);
+
+  if (
+    !Number.isInteger(quantidadeRecebida) ||
+    quantidadeRecebida <= 0
+  ) {
+    alert("Informe uma quantidade inteira maior que zero.");
+    return;
+  }
+
+  produto.quantidade =
+    produto.quantidade + quantidadeRecebida;
+
+  atualizarSistema();
+}
 
 const tabelaProdutos =
   document.getElementById("tabelaProdutos");
@@ -118,7 +154,7 @@ function mostrarProdutos() {
     const linha = document.createElement("tr");
 
     linha.innerHTML = `
-      <td>${produto.nome}</td>
+      <td></td>
       <td>${produto.quantidade}</td>
       <td>${produto.estoqueMinimo}</td>
 
@@ -136,23 +172,43 @@ function mostrarProdutos() {
         })}
       </td>
 
-<td>
-  <span class="status ${classeStatus(status)}">
-    ${status}
-  </span>
-</td>
+      <td>
+        <span class="status ${classeStatus(status)}">
+          ${status}
+        </span>
+      </td>
 
-<td>
-  <button class="botao-repor">
-    Repor estoque
-  </button>
-</td>
-`;
+      <td>
+        <button
+          type="button"
+          class="botao-repor"
+          data-index="${index}"
+        >
+          Repor estoque
+        </button>
+      </td>
+    `;
+
+    linha.cells[0].textContent = produto.nome;
+
+    const botaoRepor =
+      linha.querySelector(".botao-repor");
+
+    botaoRepor.addEventListener("click", function () {
+      const indice = Number(botaoRepor.dataset.index);
+
+      reporEstoque(indice);
+    });
+
     tabelaProdutos.appendChild(linha);
   });
 }
 
-mostrarProdutos();
+function atualizarSistema() {
+  mostrarProdutos();
+  mostrarAlertas();
+  atualizarDashboard();
+}
 
 const formProduto =
   document.getElementById("formProduto");
@@ -161,7 +217,7 @@ formProduto.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const nome =
-    document.getElementById("nomeProduto").value;
+    document.getElementById("nomeProduto").value.trim();
 
   const quantidade = Number(
     document.getElementById("quantidadeProduto").value
@@ -175,6 +231,19 @@ formProduto.addEventListener("submit", function (event) {
     document.getElementById("valorProduto").value
   );
 
+  if (
+    nome === "" ||
+    !Number.isInteger(quantidade) ||
+    !Number.isInteger(estoqueMinimo) ||
+    !Number.isFinite(valorUnitario) ||
+    quantidade < 0 ||
+    estoqueMinimo < 0 ||
+    valorUnitario < 0
+  ) {
+    alert("Preencha os dados corretamente.");
+    return;
+  }
+
   const novoProduto = {
     nome: nome,
     quantidade: quantidade,
@@ -184,8 +253,9 @@ formProduto.addEventListener("submit", function (event) {
 
   produtos.push(novoProduto);
 
-  mostrarProdutos();
+  atualizarSistema();
 
-  atualizarDashboard();
-  
+  formProduto.reset();
 });
+
+atualizarSistema();
