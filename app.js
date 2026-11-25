@@ -1,4 +1,3 @@
-
 const produtos = [];
 
 function calcularStatus(produto) {
@@ -41,7 +40,7 @@ function atualizarDashboard() {
 
   let totalUnidades = 0;
 
-  produtos.forEach(function (produto) {
+  produtos.forEach(function (produto,index) {
     totalUnidades =
       totalUnidades + produto.quantidade;
   });
@@ -91,15 +90,24 @@ function mostrarAlertas() {
         <td></td>
         <td>${produto.quantidade}</td>
         <td>${produto.estoqueMinimo}</td>
-
         <td>
           <span class="status ${classeStatus(status)}">
             ${status}
           </span>
         </td>
+        <td>
+          <button type="button" class="botao-repor" data-index="${produtos.indexOf(produto)}">
+            Repor
+          </button>
+        </td>
       `;
 
       linha.cells[0].textContent = produto.nome;
+
+      const botaoRepor = linha.querySelector(".botao-repor");
+      botaoRepor.addEventListener("click", function () {
+        reporEstoque(produtos.indexOf(produto));
+      });
 
       tabelaAlertas.appendChild(linha);
     }
@@ -142,14 +150,54 @@ function reporEstoque(index) {
 const tabelaProdutos =
   document.getElementById("tabelaProdutos");
 
-function mostrarProdutos() {
-  tabelaProdutos.innerHTML = "";
+function excluirProduto(index) {
+  const produto = produtos[index];
 
-  produtos.forEach(function (produto, index) {
+  if (!produto) {
+    return;
+  }
+
+  const confirmar = confirm(
+    "Deseja realmente excluir " + produto.nome + "?"
+  );
+
+  if (confirmar) {
+    produtos.splice(index, 1);
+
+    atualizarSistema();
+  }
+}
+
+const tabelaProdutos =
+  document.getElementById("tabelaProdutos");
+  produtos.forEach(function (produto) {
+    const valorEmEstoque =
+      produto.quantidade * produto.valorUnitario;
+    const status = calcularStatus(produto);
     const linha = document.createElement("tr");
 
-    console.log(produto);
-    console.log(linha);
+    linha.innerHTML = `
+      <td></td>
+      <td>${produto.quantidade}</td>
+      <td>${produto.estoqueMinimo}</td>
+      <td>${produto.valorUnitario.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })}</td>
+      <td>${valorEmEstoque.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      })}</td>
+      <td>
+        <span class="status ${classeStatus(status)}">
+          ${status}
+        </span>
+      </td>
+    `;
+
+    linha.cells[0].textContent = produto.nome;
+
+    tabelaProdutos.appendChild(linha);
   });
 }
 
