@@ -146,61 +146,10 @@ function mostrarProdutos() {
   tabelaProdutos.innerHTML = "";
 
   produtos.forEach(function (produto, index) {
-    const status = calcularStatus(produto);
-
-    const valorEmEstoque =
-      produto.quantidade * produto.valorUnitario;
-
     const linha = document.createElement("tr");
 
-    linha.innerHTML = `
-      <td></td>
-      <td>${produto.quantidade}</td>
-      <td>${produto.estoqueMinimo}</td>
-
-      <td>
-        ${produto.valorUnitario.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        })}
-      </td>
-
-      <td>
-        ${valorEmEstoque.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-        })}
-      </td>
-
-      <td>
-        <span class="status ${classeStatus(status)}">
-          ${status}
-        </span>
-      </td>
-
-      <td>
-        <button
-          type="button"
-          class="botao-repor"
-          data-index="${index}"
-        >
-          Repor estoque
-        </button>
-      </td>
-    `;
-
-    linha.cells[0].textContent = produto.nome;
-
-    const botaoRepor =
-      linha.querySelector(".botao-repor");
-
-    botaoRepor.addEventListener("click", function () {
-      const indice = Number(botaoRepor.dataset.index);
-
-      reporEstoque(indice);
-    });
-
-    tabelaProdutos.appendChild(linha);
+    console.log(produto);
+    console.log(linha);
   });
 }
 
