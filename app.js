@@ -114,6 +114,7 @@ function mostrarAlertas() {
   });
 }
 
+
 function reporEstoque(index) {
   const produto = produtos[index];
 
@@ -141,14 +142,10 @@ function reporEstoque(index) {
     return;
   }
 
-  produto.quantidade =
-    produto.quantidade + quantidadeRecebida;
+  produto.quantidade += quantidadeRecebida;
 
   atualizarSistema();
 }
-
-const tabelaProdutos =
-  document.getElementById("tabelaProdutos");
 
 function excluirProduto(index) {
   const produto = produtos[index];
@@ -163,39 +160,79 @@ function excluirProduto(index) {
 
   if (confirmar) {
     produtos.splice(index, 1);
-
     atualizarSistema();
   }
 }
 
 const tabelaProdutos =
   document.getElementById("tabelaProdutos");
-  produtos.forEach(function (produto) {
+
+function mostrarProdutos() {
+  tabelaProdutos.innerHTML = "";
+
+  produtos.forEach(function (produto, index) {
     const valorEmEstoque =
       produto.quantidade * produto.valorUnitario;
+
     const status = calcularStatus(produto);
+
     const linha = document.createElement("tr");
 
     linha.innerHTML = `
       <td></td>
       <td>${produto.quantidade}</td>
       <td>${produto.estoqueMinimo}</td>
+
       <td>${produto.valorUnitario.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
       })}</td>
+
       <td>${valorEmEstoque.toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL",
       })}</td>
+
       <td>
         <span class="status ${classeStatus(status)}">
           ${status}
         </span>
       </td>
+
+      <td>
+        <button type="button"
+          class="botao-repor"
+          data-index="${index}">
+          Repor estoque
+        </button>
+
+        <button type="button"
+          class="botao-excluir"
+          data-index="${index}">
+          Excluir
+        </button>
+      </td>
     `;
 
     linha.cells[0].textContent = produto.nome;
+
+    const botaoRepor =
+      linha.querySelector(".botao-repor");
+
+    botaoRepor.addEventListener("click", function () {
+      const indice = Number(botaoRepor.dataset.index);
+
+      reporEstoque(indice);
+    });
+
+    const botaoExcluir =
+      linha.querySelector(".botao-excluir");
+
+    botaoExcluir.addEventListener("click", function () {
+      const indice = Number(botaoExcluir.dataset.index);
+
+      excluirProduto(indice);
+    });
 
     tabelaProdutos.appendChild(linha);
   });
