@@ -1,173 +1,144 @@
+
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StockPilot</title>
-
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
-
     <header class="topo">
-      <img
-        src="assets/logo-stockpilot.png"
-        alt="Logo StockPilot"
-        class="logo-stockpilot"
-      />
-
+      <img src="assets/logo-stockpilot.png" alt="Logo StockPilot" class="logo-stockpilot" />
       <div class="texto-topo">
-        <h1>StockPilot</h1>
-
-        <p>
-          Controle inteligente de estoque
-        </p>
+        <h1>Stock<span>Pilot</span></h1>
+        <p>Controle inteligente de estoque</p>
       </div>
+      <nav aria-label="Navegação principal">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#alertas">Alertas</a>
+        <a href="#produtos">Produtos</a>
+      </nav>
     </header>
-
     <main>
-
-      <section>
-
+      <section id="dashboard">
         <h2>Dashboard</h2>
-
-        <div class="card">
-          <h3>Total de produtos</h3>
-
-          <p id="totalProdutos">
-            0
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Unidades em estoque</h3>
-
-          <p id="totalUnidades">
-            0
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Valor total do estoque</h3>
-
-          <p id="valorTotal">
-            R$ 0,00
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Itens em alerta</h3>
-
-          <p id="itensAlerta">
-            0
-          </p>
-        </div>
-
-        <h2>
-          Produtos em alerta
-        </h2>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Produto</th>
-
-              <th>Quantidade</th>
-
-              <th>Estoque mínimo</th>
-
-              <th>Status</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-
-          <tbody id="tabelaAlertas">
-          </tbody>
-        </table>
-
-
-        <h2>
-          Cadastrar produto
-        </h2>
-
-        <form id="formProduto">
-
-          <input
-            type="text"
-            id="nomeProduto"
-            placeholder="Nome do produto"
-            required
-          />
-
-          <input
-            type="number"
-            id="quantidadeProduto"
-            placeholder="Quantidade"
-            min="0"
-            required
-          />
-
-          <input
-            type="number"
-            id="estoqueMinimoProduto"
-            placeholder="Estoque mínimo"
-            min="0"
-            required
-          />
-
-          <input
-            type="number"
-            id="valorProduto"
-            placeholder="Valor unitário"
-            min="0"
-            step="0.01"
-            required
-          />
-
-          <button type="submit">
-            Cadastrar produto
+        <div class="cards">
+          <div class="card">
+            <h3>Total de produtos</h3>
+            <p id="totalProdutos">0</p>
+          </div>
+          <div class="card">
+            <h3>Unidades em estoque</h3>
+            <p id="totalUnidades">0</p>
+          </div>
+          <div class="card">
+            <h3>Valor total do estoque</h3>
+            <p id="valorTotal">R$ 0,00</p>
+          </div>
+          <button type="button" class="card card-alerta" id="cardAlertas" aria-pressed="false">
+            <span class="card-titulo">Itens em alerta</span>
+            <span id="itensAlerta">0</span>
+            <span class="card-detalhe">Ver produtos em alerta →</span>
           </button>
-
-        </form>
-
-
-        <h2>
-          Todos os produtos
-        </h2>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Produto</th>
-
-              <th>Quantidade</th>
-
-              <th>Estoque mínimo</th>
-
-              <th>Valor unitário</th>
-
-              <th>Valor em estoque</th>
-
-              <th>Status</th>
-            </tr>
-          </thead>
-
-          <tbody id="tabelaProdutos">
-          </tbody>
-
-        </table>
-
+        </div>
       </section>
-
+      <section id="alertas">
+        <h2>Produtos em alerta</h2>
+        <div class="tabela-container">
+          <table>
+            <thead class="cabecalho-alertas">
+              <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Estoque mínimo</th>
+                <th>Status</th>
+                <th>Próxima compra</th>
+                <th>Previsão de chegada</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAlertas"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="cadastro">
+        <h2 id="tituloForm">Cadastrar produto</h2>
+        <form id="formProduto">
+          <div class="campo">
+            <label for="nomeProduto">Nome do produto</label>
+            <input type="text" id="nomeProduto" required />
+          </div>
+          <div class="campo">
+            <label for="skuProduto">SKU (opcional)</label>
+            <input type="text" id="skuProduto" placeholder="Ex.: FIL-001" />
+          </div>
+          <div class="campo">
+            <label for="quantidadeProduto">Quantidade</label>
+            <input type="number" id="quantidadeProduto" min="0" step="1" required />
+          </div>
+          <div class="campo">
+            <label for="estoqueMinimoProduto">Estoque mínimo</label>
+            <input type="number" id="estoqueMinimoProduto" min="0" step="1" required />
+          </div>
+          <div class="campo">
+            <label for="valorProduto">Valor unitário (R$)</label>
+            <input type="number" id="valorProduto" min="0" step="0.01" required />
+          </div>
+          <div class="campo">
+            <label for="proximaCompra">Próxima compra (opcional)</label>
+            <input type="date" id="proximaCompra" />
+          </div>
+          <div class="campo">
+            <label for="previsaoChegada">Previsão de chegada (opcional)</label>
+            <input type="date" id="previsaoChegada" />
+          </div>
+          <div class="form-acoes">
+            <button type="submit" id="botaoSalvar">Cadastrar produto</button>
+            <button type="button" id="cancelarEdicao" class="botao-secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+      <section id="produtos">
+        <h2>Todos os produtos</h2>
+        <div class="filtros">
+          <div class="campo">
+            <label for="pesquisaProduto">Pesquisar produto</label>
+            <input type="search" id="pesquisaProduto" placeholder="Nome ou SKU" />
+          </div>
+          <div class="campo">
+            <label for="filtroStatus">Filtrar por status</label>
+            <select id="filtroStatus">
+              <option value="TODOS">Todos</option>
+              <option value="ALERTAS">Todos em alerta</option>
+              <option value="SEM ESTOQUE">Sem estoque</option>
+              <option value="REPOR">Repor</option>
+              <option value="ATENÇÃO">Atenção</option>
+              <option value="OK">OK</option>
+            </select>
+          </div>
+          <button type="button" id="limparFiltros" class="botao-secundario">Limpar filtros</button>
+        </div>
+        <div class="tabela-container">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Estoque mínimo</th>
+                <th>Valor unitário</th>
+                <th>Valor em estoque</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaProdutos"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
-
+    <footer>StockPilot · Controle inteligente de estoque</footer>
     <script src="app.js"></script>
-
   </body>
 </html>
