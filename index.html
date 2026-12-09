@@ -1,15 +1,19 @@
-
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StockPilot</title>
+    <link rel="icon" type="image/png" href="assets/logo-stockpilot.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="topo">
-      <img src="assets/logo-stockpilot.png" alt="Logo StockPilot" class="logo-stockpilot" />
+      <img
+        src="assets/logo-stockpilot.png"
+        alt="Logo StockPilot"
+        class="logo-stockpilot"
+      />
       <div class="texto-topo">
         <h1>Stock<span>Pilot</span></h1>
         <p>Controle inteligente de estoque</p>
@@ -36,7 +40,12 @@
             <h3>Valor total do estoque</h3>
             <p id="valorTotal">R$ 0,00</p>
           </div>
-          <button type="button" class="card card-alerta" id="cardAlertas" aria-pressed="false">
+          <button
+            type="button"
+            class="card card-alerta"
+            id="cardAlertas"
+            aria-pressed="false"
+          >
             <span class="card-titulo">Itens em alerta</span>
             <span id="itensAlerta">0</span>
             <span class="card-detalhe">Ver produtos em alerta →</span>
@@ -75,15 +84,33 @@
           </div>
           <div class="campo">
             <label for="quantidadeProduto">Quantidade</label>
-            <input type="number" id="quantidadeProduto" min="0" step="1" required />
+            <input
+              type="number"
+              id="quantidadeProduto"
+              min="0"
+              step="1"
+              required
+            />
           </div>
           <div class="campo">
             <label for="estoqueMinimoProduto">Estoque mínimo</label>
-            <input type="number" id="estoqueMinimoProduto" min="0" step="1" required />
+            <input
+              type="number"
+              id="estoqueMinimoProduto"
+              min="0"
+              step="1"
+              required
+            />
           </div>
           <div class="campo">
             <label for="valorProduto">Valor unitário (R$)</label>
-            <input type="number" id="valorProduto" min="0" step="0.01" required />
+            <input
+              type="number"
+              id="valorProduto"
+              min="0"
+              step="0.01"
+              required
+            />
           </div>
           <div class="campo">
             <label for="proximaCompra">Próxima compra (opcional)</label>
@@ -95,7 +122,14 @@
           </div>
           <div class="form-acoes">
             <button type="submit" id="botaoSalvar">Cadastrar produto</button>
-            <button type="button" id="cancelarEdicao" class="botao-secundario" hidden>Cancelar edição</button>
+            <button
+              type="button"
+              id="cancelarEdicao"
+              class="botao-secundario"
+              hidden
+            >
+              Cancelar edição
+            </button>
           </div>
         </form>
       </section>
@@ -104,7 +138,11 @@
         <div class="filtros">
           <div class="campo">
             <label for="pesquisaProduto">Pesquisar produto</label>
-            <input type="search" id="pesquisaProduto" placeholder="Nome ou SKU" />
+            <input
+              type="search"
+              id="pesquisaProduto"
+              placeholder="Nome ou SKU"
+            />
           </div>
           <div class="campo">
             <label for="filtroStatus">Filtrar por status</label>
@@ -117,7 +155,9 @@
               <option value="OK">OK</option>
             </select>
           </div>
-          <button type="button" id="limparFiltros" class="botao-secundario">Limpar filtros</button>
+          <button type="button" id="limparFiltros" class="botao-secundario">
+            Limpar filtros
+          </button>
         </div>
         <div class="tabela-container">
           <table>
